@@ -1051,3 +1051,28 @@ h1 span {
     height: 180px;
   }
 }
+
+/* ===== Events: show photos at their natural shape (no cropping) ===== */
+.event-photos {
+  grid-template-columns: 1fr 1fr !important;
+  align-items: start;
+}
+
+.event-photos .photo-frame,
+.event-photos .photo-frame:first-child,
+.event-photos .photo-frame + .photo-frame {
+  height: auto !important;
+  border: 1px solid rgba(151, 171, 190, 0.2);
+}
+
+.event-photos .photo-frame img {
+  width: 100%;
+  height: auto !important;
+  max-height: 460px;
+  object-fit: contain !important;
+}
+
+/* Landscape photos look better stacked, one per row */
+.event-photos.landscape {
+  grid-template-columns: 1fr !important;
+}
