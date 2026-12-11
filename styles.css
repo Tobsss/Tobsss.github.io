@@ -905,3 +905,149 @@ h1 span {
     display: none;
   }
 }
+
+/* ===== Events page ===== */
+.page-hero {
+  padding-top: 90px;
+  padding-bottom: 70px;
+  border-bottom: 1px solid var(--line);
+  background:
+    radial-gradient(ellipse at 80% 30%, rgba(52, 94, 103, 0.14), transparent 45%),
+    linear-gradient(110deg, #0a0e13 42%, #0c131a 100%);
+}
+
+.page-hero h1 {
+  max-width: 780px;
+}
+
+.year-strip {
+  margin-top: 36px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.year-strip a {
+  padding: 10px 16px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font: 0.68rem var(--mono);
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: border-color 160ms ease, color 160ms ease;
+}
+
+.year-strip a b {
+  margin-right: 8px;
+  color: var(--accent);
+}
+
+.year-strip a:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.timeline {
+  position: relative;
+}
+
+.event {
+  padding-top: 90px;
+  padding-bottom: 90px;
+  display: grid;
+  grid-template-columns: 150px 1fr 1fr;
+  gap: 48px;
+  align-items: start;
+  border-bottom: 1px solid var(--line);
+}
+
+.event-alt {
+  background: #0d131a;
+}
+
+.event-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  position: sticky;
+  top: 24px;
+}
+
+.event-year {
+  color: var(--accent);
+  font: 700 2.4rem var(--mono);
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.event-type {
+  color: #71818e;
+  font: 0.6rem var(--mono);
+  letter-spacing: 0.12em;
+}
+
+.event-body h2 {
+  margin-bottom: 18px;
+  font-size: clamp(1.9rem, 3.4vw, 2.8rem);
+  font-weight: 570;
+  letter-spacing: -0.05em;
+  line-height: 1.13;
+}
+
+.event-lead {
+  color: #d7dfe5;
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+
+.event-body .muted {
+  font-size: 0.92rem;
+  line-height: 1.85;
+}
+
+.event-photos {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.event-photos .photo-frame:first-child {
+  height: 300px;
+}
+
+.event-photos .photo-frame + .photo-frame {
+  height: 200px;
+}
+
+@media (max-width: 1000px) {
+  .event {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .event-meta {
+    grid-column: 1 / -1;
+    position: static;
+    flex-direction: row;
+    align-items: baseline;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 700px) {
+  .event {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding-top: 64px;
+    padding-bottom: 64px;
+  }
+
+  .event-photos {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .event-photos .photo-frame:first-child,
+  .event-photos .photo-frame + .photo-frame {
+    height: 180px;
+  }
+}
